@@ -1,0 +1,92 @@
+.hero { position: relative; isolation: isolate; overflow: hidden; width: 100%; margin: 0 0 30px; padding: 48px 32px 32px; background: var(--canvas); color: var(--foreground); }
+.bottomGlow { position: absolute; z-index: 0; pointer-events: none; left: 50%; top: -210px; width: min(1200px, 120vw); height: 650px; transform: translateX(-50%); background: radial-gradient(ellipse at 50% 60%, color-mix(in srgb, var(--accent) 48%, transparent) 0%, color-mix(in srgb, var(--accent) 25%, transparent) 38%, transparent 76%); filter: blur(20px); }
+.copy { position: relative; z-index: 2; max-width: 1000px; margin: 0 auto; text-align: center; }
+.hero .copy h1 { margin: 0; color: var(--foreground); font-family: Georgia, 'Times New Roman', serif; font-size: clamp(76px, 8vw, 140px); font-weight: 400; line-height: .99; letter-spacing: -.045em; }
+.copy h1 em { font-weight: 400; color: var(--accent); }
+.description { margin: 34px auto 0; color: var(--muted); font-size: 18px; font-weight: 500; line-height: 1.75; }
+.actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
+.actions a { display: inline-flex; align-items: center; justify-content: center; gap: 32px; min-height: 58px; padding: 0 29px; border-radius: 100px; text-decoration: none; font-size: 15px; font-weight: 600; transition: background 180ms, border-color 180ms; }
+.primary { background: var(--accent); border: 1px solid var(--accent); color: var(--canvas); }
+.primary:hover { background: var(--accent); filter: brightness(.92); }
+.secondary { background: transparent; border: 1px solid var(--line); color: var(--foreground); }
+.secondary:hover { background: var(--inset); border-color: var(--muted); }
+.actions a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.sideLabel { position: absolute; top: 164px; left: 34px; display: grid; gap: 5px; }
+.sideLabel strong { font: 30px Georgia, serif; color: var(--foreground); }
+.sideLabel span { font: 9px var(--font-geist-mono), monospace; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.sideLabel strong:not(:first-child) { margin-top: 23px; }
+.sideRight { left: auto; right: 34px; text-align: right; top: 200px; }
+.stage { position: relative; z-index: 1; max-width: 1520px; margin: 32px auto 0; height: 430px; }
+.dashboard { position: absolute; z-index: 2; top: 0; left: 27%; width: 46%; overflow: hidden; margin: 0; border: 1px solid var(--line); border-radius: 17px; background: #fff; box-shadow: 0 12px 25px #0003; }
+.dashboard img { display: block; width: 100%; height: auto; }
+.windowBar { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 30px; padding: 0 11px; background: var(--inset); color: var(--muted); border-bottom: 1px solid var(--line); font-size: 8px; letter-spacing: .06em; }
+.windowBar > div { display: flex; gap: 4px; }
+.windowBar i { width: 4px; height: 4px; border-radius: 50%; background: var(--muted); }
+.chart, .messageCard { position: absolute; width: 28%; z-index: 1; margin: 0; padding: 25px; border: 1px solid var(--line); border-radius: 17px; background: var(--surface); color: var(--foreground); box-shadow: 0 10px 25px #0003; }
+.chart { left: 0; top: 40px; transform: rotate(-3deg); }
+.cardHeading { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 13px; font-weight: 500; }
+.demo { padding: 3px 5px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); font-size: 9px; }
+.chartSummary { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 18px; }
+.smallLabel { display: block; margin-bottom: 5px; color: var(--muted); font-size: 10px; }
+.chartSummary strong { display: flex; align-items: center; gap: 12px; font: 54px Georgia, serif; letter-spacing: -.04em; }
+.chartSummary strong span { color: var(--accent); font-size: 20px; }
+.period { color: var(--muted); font-size: 9px; }
+.graph { display: block; width: 100%; height: auto; margin-top: 17px; overflow: visible; }
+.axis { display: flex; justify-content: space-between; color: var(--muted); font-size: 9px; margin-top: 7px; }
+.legend { display: flex; gap: 11px; align-items: center; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 15px; font-size: 9px; color: var(--muted); }
+.legend > span { display: inline-flex; align-items: center; gap: 4px; }
+.legend > span:last-child { margin-left: auto; font-size: 8px; }
+.legend i { height: 4px; width: 4px; border-radius: 50%; background: var(--accent); }
+.legend > span:nth-child(2) i { background: var(--muted); }
+.messageCard { right: 0; top: 100px; transform: rotate(3deg); }
+.feedRow { display: flex; align-items: center; gap: 9px; border-bottom: 1px solid var(--line); padding: 17px 0; }
+.messageIcon { display: grid; place-items: center; width: 25px; height: 25px; flex-shrink: 0; background: var(--inset); border: 1px solid var(--line); color: var(--accent); border-radius: 50%; font-size: 12px; }
+.feedRow > div { min-width: 0; }
+.feedRow strong { font-size: 12px; font-weight: 500; }
+.feedRow p { margin: 4px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.delivered { margin-left: auto; color: var(--accent); border: 1px solid var(--line); background: var(--inset); padding: 3px 5px; border-radius: 4px; font-size: 9px; }
+.feedFootnote { color: var(--muted); font-size: 8px; letter-spacing: .06em; margin: 17px 0 0; }
+.stageCaption { position: absolute; bottom: 10px; right: 0; color: var(--muted); font-size: 9px; }
+@media (prefers-reduced-motion: no-preference) {
+  .smsLine { stroke-dasharray: 1; animation: chart-draw 7s ease-in-out infinite; }
+  .chartPoint { animation: chart-point 7s ease-in-out infinite; }
+}
+@keyframes chart-draw { 0%, 10% { stroke-dashoffset: 1; } 55%, 95% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+@keyframes chart-point { 0%, 50%, 100% { opacity: 0; } 60%, 95% { opacity: 1; } }
+@media (max-width: 1050px) {
+  .sideLabel { left: 23px; }
+  .sideRight { right: 23px; left: auto; }
+  .sideLabel strong { font-size: 24px; }
+  .sideLabel span { max-width: 100px; line-height: 1.7; }
+  .chart, .messageCard { padding: 13px; width: 28%; }
+  .stage { height: 320px; }
+  .feedRow { gap: 6px; padding: 13px 0; }
+  .feedRow p { display: none; }
+  .legend > span:last-child { width: 100%; margin-left: 0; }
+}
+@media (max-width: 700px) {
+  .hero { padding: 30px 16px 24px; }
+  .hero .copy h1 { font-size: clamp(52px, 12vw, 78px); line-height: 1.04; }
+  .description { font-size: 14px; margin-top: 18px; }
+  .actions { margin-top: 19px; }
+  .actions a { min-height: 44px; font-size: 11px; padding: 0 16px; gap: 10px; }
+  .sideLabel { display: none; }
+  .stage { height: auto; margin-top: 29px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+  .dashboard { position: relative; left: auto; top: auto; width: 100%; grid-column: 1 / -1; border-radius: 9px; }
+  .chart, .messageCard { position: relative; left: auto; right: auto; top: auto; width: 100%; transform: none; padding: 12px; border-radius: 9px; }
+  .cardHeading { font-size: 10px; }
+  .demo { font-size: 8px; }
+  .chartSummary { margin-top: 12px; }
+  .chartSummary strong { font-size: 28px; gap: 4px; }
+  .chartSummary strong span { font-size: 15px; }
+  .period { display: none; }
+  .graph { margin-top: 12px; }
+  .axis { font-size: 7px; }
+  .legend { margin-top: 10px; padding-top: 9px; gap: 8px; }
+  .feedRow { gap: 5px; padding: 12px 0; flex-wrap: wrap; }
+  .messageIcon { width: 20px; height: 20px; font-size: 10px; }
+  .feedRow strong { font-size: 9px; }
+  .delivered { font-size: 8px; }
+  .feedFootnote { font-size: 7px; line-height: 1.5; margin-top: 12px; }
+  .stageCaption { position: relative; grid-column: 1 / -1; right: auto; bottom: auto; text-align: center; margin-top: 6px; }
+}

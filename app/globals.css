@@ -172,3 +172,14 @@ footer a:hover { color: var(--accent); }
 
 :root[data-theme="dark"] .developer-response pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 :root[data-theme="dark"] #api-code { scrollbar-width: thin; }
+
+/* The header follows the same theme tokens as the hero. */
+:root .site-header {
+  background: var(--canvas);
+  border-color: var(--line);
+  padding-block: 24px;
+}
+:root .site-header > div { max-width: 1600px; }
+:root .site-header .header-primary { background: var(--accent); color: var(--canvas); padding: 14px 22px; }
+:root .site-header .header-primary:hover { filter: brightness(.92); }
+:root .site-header .header-secondary { border-color: transparent; }
