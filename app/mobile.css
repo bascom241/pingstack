@@ -74,6 +74,6 @@
 }
 @media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
   .usecase-story[data-active="true"] { animation: mobile-story-enter 400ms ease-out both; }
-  a, button, summary { -webkit-tap-highlight-color: rgb(0 74 173 / 12%); }
+  a, button, summary { -webkit-tap-highlight-color: rgb(0 48 73 / 12%); }
 }
 @keyframes mobile-story-enter { from { opacity: 0.4; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }

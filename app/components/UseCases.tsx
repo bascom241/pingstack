@@ -61,7 +61,7 @@ export default function UseCases() {
             </article>)}
           </div>
         </div>
-        <div data-reveal className="usecase-outro"><p>Start with a message.<br /><span>Build the conversation from there.</span></p><a href={siteLinks.getStarted} className="inline-flex items-center gap-2 rounded-lg bg-brand px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#003b8a]">Get started<HugeiconsIcon icon={ArrowRight01Icon} size={18} aria-hidden="true" /></a></div>
+        <div data-reveal className="usecase-outro"><p>Start with a message.<br /><span>Build the conversation from there.</span></p><a href={siteLinks.getStarted} className="inline-flex items-center gap-2 rounded-lg bg-[#F77F00] px-6 py-3.5 text-sm font-semibold text-[#003049] hover:bg-[#FCBF49]">Get started<HugeiconsIcon icon={ArrowRight01Icon} size={18} aria-hidden="true" /></a></div>
       </div>
     </section>
   );

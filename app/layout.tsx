@@ -19,8 +19,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PingStack | SMS & Email for Your Business",
-  description: "Connect with customers through SMS and email. Explore PingStack messaging tools, API integration, and business communication workflows.",
+  icons: { icon: "/sendlyt-brand-v2/app-icon.svg", apple: "/sendlyt-brand-v2/app-icon.svg" },
+  title: "Sendlyte | SMS & Email for Your Business",
+  description: "Connect with customers through SMS and email. Explore Sendlyte messaging tools, API integration, and business communication workflows.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

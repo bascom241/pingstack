@@ -38,13 +38,13 @@ export default function MessagingWorkflow() {
     <section id="how-it-works" aria-labelledby="workflow-heading" className="workspace-section bg-surface px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
       <div className="mx-auto max-w-[1180px]">
         <div data-reveal className="workspace-intro">
-          <div><p className="mb-5 text-sm font-semibold uppercase tracking-[0.12em] text-muted">Inside PingStack</p><h2 id="workflow-heading" className="text-4xl font-semibold leading-[1.12] tracking-[-0.035em] text-foreground sm:text-5xl">Your messages.<br />One place to manage them.</h2></div>
+          <div><p className="mb-5 text-sm font-semibold uppercase tracking-[0.12em] text-muted">Inside Sendlyte</p><h2 id="workflow-heading" className="text-4xl font-semibold leading-[1.12] tracking-[-0.035em] text-foreground sm:text-5xl">Your messages.<br />One place to manage them.</h2></div>
           <p className="max-w-sm text-base leading-relaxed text-muted">Explore the workspace. Choose a feature and follow the highlight to see how the pieces fit together.</p>
         </div>
 
         <div ref={host} className="workspace-stage" data-workspace-status={reduceMotion ? "static" : status} data-workspace-feature={preview.key}>
           <div className={`workspace-flat ${ready ? "invisible" : ""}`}>
-            <div className="workspace-flat-bar"><span>PINGSTACK</span><span>Workspace preview</span><span>{preview.label}</span></div>
+            <div className="workspace-flat-bar"><span>SENDLYTE</span><span>Workspace preview</span><span>{preview.label}</span></div>
             <div className="relative"><Image src={preview.image} alt={preview.alt} width={preview.width} height={preview.height} sizes="(max-width: 768px) 100vw, 1120px" className="h-auto w-full" /><div aria-hidden="true" className="workspace-focus" style={{ left: `${preview.focus.x * 100}%`, top: `${preview.focus.y * 100}%`, width: `${preview.focus.w * 100}%`, height: `${preview.focus.h * 100}%` }} /></div>
           </div>
           {show3D && <WorkspaceScene selected={selected} onStatus={updateStatus} />}
@@ -64,7 +64,7 @@ export default function MessagingWorkflow() {
 
         <div className="mt-16 grid gap-6 md:grid-cols-2">
           <article data-reveal className="audience-card overflow-hidden rounded-3xl border border-line bg-surface"><div className="relative aspect-[16/9] overflow-hidden"><Image src="/images/retail-business.jpg" alt="Clothing on a rack in a tailoring and retail business" fill sizes="(max-width: 768px) 100vw, 570px" className="object-cover" /></div><div className="p-7 sm:p-9"><p className="text-sm font-semibold text-accent">For your business</p><h3 className="mt-3 text-2xl font-semibold tracking-tight text-foreground">Keep customers in the loop.</h3><p className="mt-4 leading-relaxed text-muted">An order confirmation. A collection reminder. A service update. Make customer communication part of your daily routine.</p></div></article>
-          <article data-reveal className="audience-card overflow-hidden rounded-3xl border border-line bg-surface"><div className="relative aspect-[16/9] overflow-hidden"><Image src="/images/developer-at-work.jpg" alt="A person working on a laptop outdoors" fill sizes="(max-width: 768px) 100vw, 570px" className="object-cover" /></div><div className="p-7 sm:p-9"><p className="text-sm font-semibold text-accent">For your product</p><h3 className="mt-3 text-2xl font-semibold tracking-tight text-foreground">Connect messaging to what you build.</h3><p className="mt-4 leading-relaxed text-muted">Bring OTPs, account alerts, and notifications into your application with the PingStack API.</p></div></article>
+          <article data-reveal className="audience-card overflow-hidden rounded-3xl border border-line bg-surface"><div className="relative aspect-[16/9] overflow-hidden"><Image src="/images/developer-at-work.jpg" alt="A person working on a laptop outdoors" fill sizes="(max-width: 768px) 100vw, 570px" className="object-cover" /></div><div className="p-7 sm:p-9"><p className="text-sm font-semibold text-accent">For your product</p><h3 className="mt-3 text-2xl font-semibold tracking-tight text-foreground">Connect messaging to what you build.</h3><p className="mt-4 leading-relaxed text-muted">Bring OTPs, account alerts, and notifications into your application with the Sendlyte API.</p></div></article>
         </div>
       </div>
     </section>

@@ -36,13 +36,13 @@ export default function WorkspaceScene({ selected, onStatus }: Props) {
       shape.lineTo(x, y + radius); shape.quadraticCurveTo(x, y, x + radius, y);
       return new THREE.ExtrudeGeometry(shape, { depth: 0.085, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.012, bevelSegments: 2, steps: 1 });
     }
-    const material = new THREE.MeshStandardMaterial({ color: "#c8d8ec", roughness: 0.72, metalness: 0.12 });
+    const material = new THREE.MeshStandardMaterial({ color: "#EAE2B7", roughness: 0.72, metalness: 0.12 });
     const rig = new THREE.Group(); scene.add(rig);
     const browser = new THREE.Group(); rig.add(browser);
     browser.add(new THREE.Mesh(frameGeometry(5.56, 3.30), material));
     const browserElement = document.createElement("div"); browserElement.className = "workspace-browser";
     browserElement.style.width = "1120px"; browserElement.style.height = "664px";
-    browserElement.innerHTML = `<div class="workspace-browser-bar"><span>PINGSTACK</span><span>Workspace preview</span><span data-workspace-label></span></div><div class="workspace-screen"><img draggable="false" alt=""/><div class="workspace-focus"></div></div>`;
+    browserElement.innerHTML = `<div class="workspace-browser-bar"><span>SENDLYTE</span><span>Workspace preview</span><span data-workspace-label></span></div><div class="workspace-screen"><img draggable="false" alt=""/><div class="workspace-focus"></div></div>`;
     const browserObject = new CSS3DObject(browserElement); browserObject.scale.setScalar(0.00485); browserObject.position.z = 0.11; browser.add(browserObject);
     const image = browserElement.querySelector("img")!;
     const hotspot = browserElement.querySelector<HTMLDivElement>(".workspace-focus")!;

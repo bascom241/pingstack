@@ -70,7 +70,7 @@ const ProductShowcase = () => {
       title: "More room to connect.",
       heading: "Send the emails your customers need",
       description:
-        "From account verification to receipts and service updates, bring email into your product. Use PingStack to send the messages that help customers take the next step.",
+        "From account verification to receipts and service updates, bring email into your product. Use Sendlyte to send the messages that help customers take the next step.",
       icon: Mail01Icon,
       iconColor: "var(--showcase-orange)",
       reverse: true,
@@ -81,7 +81,7 @@ const ProductShowcase = () => {
       title: "Built to grow with you.",
       heading: "From customer messages to daily operations",
       description:
-        "Messaging is the starting point. Customer records, invoices, payment tracking, and business insights are planned next, bringing more of your daily work into one place as PingStack grows.",
+        "Messaging is the starting point. Customer records, invoices, payment tracking, and business insights are planned next, bringing more of your daily work into one place as Sendlyte grows.",
       icon: Invoice01Icon,
       iconColor: "var(--showcase-green)",
       reverse: false,

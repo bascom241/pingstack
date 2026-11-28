@@ -10,7 +10,7 @@
 .usecase-mobile-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; margin-top: 20px; border-top: 1px solid var(--line); }
 .usecase-mobile-nav button { display: flex; align-items: center; gap: 9px; min-height: 52px; text-align: left; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--line); }
 .usecase-mobile-nav button span { font-size: 10px; opacity: 0.7; }
-.usecase-mobile-nav button[aria-pressed="true"] { color: var(--foreground); box-shadow: 0 2px 0 #004aad; }
+.usecase-mobile-nav button[aria-pressed="true"] { color: var(--foreground); box-shadow: 0 2px 0 #003049; }
 .usecase-story { padding: 36px 0 12px; }
 .usecase-story[data-active="false"] { display: none; }
 .usecase-story-index { display: flex; gap: 16px; align-items: center; margin-bottom: 22px; color: var(--muted); font-size: 13px; }
@@ -26,15 +26,15 @@
 .uc-status { position: relative; display: flex; align-items: center; justify-content: space-between; flex: none; height: 50px; padding: 0 22px; font-size: 15px; font-weight: 600; }
 .uc-island { position: absolute; top: 13px; left: 50%; width: 74px; height: 20px; transform: translateX(-50%); border-radius: 20px; background: #101010; }
 .uc-contact { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 10px 0 19px; border-bottom: 1px solid #dfe1e5; font-size: 16px; font-weight: 600; }
-.uc-avatar { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: #004aad; color: white; font-size: 17px; font-weight: 600; }
+.uc-avatar { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: #003049; color: white; font-size: 17px; font-weight: 600; }
 .uc-contact small { font-size: 11px; color: #727780; font-weight: 400; }
 .uc-conversation { flex: 1; padding: 22px 16px; }
 .uc-time { display: block; margin-bottom: 17px; text-align: center; font-size: 11px; color: #727780; }
 .uc-message { border-radius: 16px 16px 16px 3px; padding: 16px; background: white; font-size: 16px; line-height: 1.65; color: #31343a; }
-.uc-code { padding: 21px 0 4px; text-align: center; color: #004aad; font-size: 31px; letter-spacing: 0.1em; font-weight: 600; }
+.uc-code { padding: 21px 0 4px; text-align: center; color: #003049; font-size: 31px; letter-spacing: 0.1em; font-weight: 600; }
 .uc-delivered { display: block; margin-top: 14px; text-align: right; font-size: 10px; color: #727780; }
 .uc-input { display: flex; flex: none; align-items: center; justify-content: space-between; height: 42px; margin: 6px 15px 20px; border: 1px solid #d6d9dd; border-radius: 25px; padding: 0 14px; font-size: 12px; color: #858a92; }
-.uc-input span { color: #004aad; font-size: 20px; }
+.uc-input span { color: #003049; font-size: 20px; }
 .usecase-static { display: flex; align-items: center; justify-content: center; padding-bottom: 20px; }
 .uc-fallback-phone { width: 206px; height: 382px; padding: 8px; border: 2px solid #484848; border-radius: 37px; background: #1b1b1b; box-shadow: 14px 18px 0 #00000009; }
 .uc-fallback-phone .uc-screen { border-radius: 27px; }
@@ -50,18 +50,18 @@
 .uc-fallback-phone .uc-delivered { font-size: 8px; }
 .uc-receipt, .uc-calendar, .uc-email { width: 100%; height: 100%; color: #292929; background: #faf9f6; font-family: 'Plus Jakarta Sans', sans-serif; }
 .uc-receipt { padding: 28px 24px; }
-.uc-paper-label { color: #004aad; font-size: 12px; letter-spacing: 0.09em; font-weight: 600; }
+.uc-paper-label { color: #003049; font-size: 12px; letter-spacing: 0.09em; font-weight: 600; }
 .uc-receipt h4 { margin-top: 22px; font-size: 23px; font-weight: 600; letter-spacing: -0.03em; }
 .uc-receipt p { margin-top: 10px; font-size: 14px; color: #74716b; }
 .uc-paper-rule { height: 1px; margin: 23px 0; background: #ddd9d1; }
 .uc-receipt > span:not(:first-child) { display: block; font-size: 12px; color: #74716b; }
-.uc-receipt strong { display: block; margin-top: 10px; font-size: 19px; font-weight: 600; color: #004aad; }
+.uc-receipt strong { display: block; margin-top: 10px; font-size: 19px; font-weight: 600; color: #003049; }
 .uc-receipt small { font-size: 12px; line-height: 1.6; }
 .uc-calendar { padding: 28px; text-align: center; }
-.uc-calendar > span { font-size: 10px; font-weight: 600; letter-spacing: 0.05em; color: #004aad; }
+.uc-calendar > span { font-size: 10px; font-weight: 600; letter-spacing: 0.05em; color: #003049; }
 .uc-calendar strong { display: block; margin-top: 27px; font-size: 49px; line-height: 1; font-weight: 600; letter-spacing: -0.06em; }
 .uc-calendar p { margin-top: 14px; font-size: 16px; }
-.uc-calendar-rule { height: 3px; width: 26px; margin: 23px auto 16px; background: #004aad; }
+.uc-calendar-rule { height: 3px; width: 26px; margin: 23px auto 16px; background: #003049; }
 .uc-calendar small { font-size: 12px; color: #74716b; }
 .uc-email { border-radius: 7px; overflow: hidden; }
 .uc-email-toolbar { display: flex; justify-content: space-between; padding: 18px 24px; border-bottom: 1px solid #ddd9d1; font-size: 12px; color: #74716b; }
@@ -69,7 +69,7 @@
 .uc-email h4 { font-size: 28px; line-height: 1.2; letter-spacing: -0.04em; font-weight: 600; margin-top: 19px; }
 .uc-email p { margin-top: 17px; font-size: 15px; line-height: 1.7; color: #66615c; }
 .uc-email .uc-paper-rule { margin: 18px 0; }
-.uc-email-action { display: inline-block; margin-top: 18px; padding: 12px 17px; border-radius: 4px; background: #004aad; font-size: 13px; color: white; }
+.uc-email-action { display: inline-block; margin-top: 18px; padding: 12px 17px; border-radius: 4px; background: #003049; font-size: 13px; color: white; }
 .uc-email small { display: block; margin-top: 21px; font-size: 11px; color: #74716b; }
 
 @media (min-width: 640px) { .usecase-stage { height: 530px; } }
@@ -90,4 +90,17 @@
 html:not([data-theme]) .usecase-story[data-active="false"] { display: block; }
 html:not([data-theme]) .usecase-mobile-nav { display: none; }
 
-.uc-avatar { background: #004aad url("/brand/pingstack-logo.jpg") center / cover no-repeat; }
+.uc-avatar { background: #003049 url("/sendlyt-brand-v2/app-icon.svg") center / cover no-repeat; }
+/* Sendlyte phone: warm surfaces and a navy frame keep the message in focus. */
+.uc-screen { background: #f8f5e9; color: #003049; }
+.uc-status { color: #003049; }
+.uc-island { background: #003049; }
+.uc-contact { border-color: #e6dfc7; color: #003049; }
+.uc-contact small, .uc-time, .uc-delivered { color: #627783; }
+.uc-avatar { border: 2px solid #fcbf49; box-shadow: 0 3px 10px #00304918; }
+.uc-message { background: #fff; color: #003049; border: 1px solid #eee7d3; border-radius: 18px 18px 18px 5px; box-shadow: 0 6px 16px #0030490d; }
+.uc-code { color: #003049; letter-spacing: .08em; }
+.uc-input { background: #fff; border-color: #e6dfc7; color: #82929a; }
+.uc-input span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #f77f00; color: #003049; font-size: 18px; }
+.uc-fallback-phone { background: #003049; border-color: #315768; box-shadow: 0 22px 45px #00304924, inset 0 0 0 1px #ffffff38; }
+.uc-fallback-phone .uc-input span { width: 19px; height: 19px; font-size: 14px; }

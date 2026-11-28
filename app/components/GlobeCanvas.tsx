@@ -64,7 +64,7 @@ export default function GlobeCanvas({ paused, onStatus }: Props) {
     texture.colorSpace = THREE.SRGBColorSpace;
 
     const earthMaterial = new THREE.ShaderMaterial({
-      uniforms: { earthMap: { value: texture }, ocean: { value: new THREE.Color("#004aad") }, land: { value: new THREE.Color("#a6caff") } },
+      uniforms: { earthMap: { value: texture }, ocean: { value: new THREE.Color("#003049") }, land: { value: new THREE.Color("#EAE2B7") } },
       vertexShader: `varying vec2 vUv; varying vec3 vNormal;
         void main() { vUv = uv; vNormal = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
       fragmentShader: `uniform sampler2D earthMap; uniform vec3 ocean; uniform vec3 land; varying vec2 vUv; varying vec3 vNormal;
@@ -88,9 +88,9 @@ export default function GlobeCanvas({ paused, onStatus }: Props) {
     const destinations = [[51.5, -0.12], [40.7, -74], [-1.29, 36.82], [25.2, 55.27], [-26.2, 28.04]];
     const curves: THREE.CatmullRomCurve3[] = [];
     const pings: THREE.Mesh[] = [];
-    const arcMaterial = new THREE.MeshBasicMaterial({ color: "#4c98ff", transparent: true, opacity: 0.8 });
+    const arcMaterial = new THREE.MeshBasicMaterial({ color: "#F77F00", transparent: true, opacity: 0.8 });
     const pointMaterial = new THREE.MeshBasicMaterial({ color: "#ffffff" });
-    const markerMaterial = new THREE.MeshBasicMaterial({ color: "#004aad" });
+    const markerMaterial = new THREE.MeshBasicMaterial({ color: "#003049" });
     for (const [latitude, longitude] of destinations) {
       const end = point(latitude, longitude);
       const points = Array.from({ length: 41 }, (_, i) => {
@@ -126,10 +126,10 @@ export default function GlobeCanvas({ paused, onStatus }: Props) {
     pings.forEach((ping, index) => ping.position.copy(curves[index].getPoint(index * 0.19)));
     const recolor = () => {
       const dark = themeRef.current === "dark";
-      earthMaterial.uniforms.ocean.value.set(dark ? "#0c4a94" : "#004aad");
-      earthMaterial.uniforms.land.value.set(dark ? "#9bc4fa" : "#a6caff");
-      arcMaterial.color.set(dark ? "#85bdff" : "#4c98ff");
-      markerMaterial.color.set(dark ? "#ffffff" : "#004aad");
+      earthMaterial.uniforms.ocean.value.set(dark ? "#003049" : "#003049");
+      earthMaterial.uniforms.land.value.set(dark ? "#EAE2B7" : "#EAE2B7");
+      arcMaterial.color.set(dark ? "#FCBF49" : "#F77F00");
+      markerMaterial.color.set(dark ? "#ffffff" : "#003049");
       draw();
     };
     recolorRef.current = recolor;

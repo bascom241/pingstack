@@ -31,7 +31,7 @@ export default function UseCaseScene({ active, reducedMotion, onStatus }: Props)
     camera.position.set(0, 0, 6.4);
     scene.add(new THREE.AmbientLight(0xffffff, 2));
     const key = new THREE.DirectionalLight(0xffffff, 3); key.position.set(-3, 4, 5); scene.add(key);
-    const rim = new THREE.DirectionalLight(0x88baff, 1.3); rim.position.set(3, 0, 2); scene.add(rim);
+    const rim = new THREE.DirectionalLight(0xffcc7a, 1.3); rim.position.set(3, 0, 2); scene.add(rim);
 
     function rounded(width: number, height: number, radius: number, depth: number) {
       const s = new THREE.Shape(), x = -width / 2, y = -height / 2;
@@ -49,13 +49,13 @@ export default function UseCaseScene({ active, reducedMotion, onStatus }: Props)
     }
 
     const phone = new THREE.Group(); scene.add(phone);
-    const bodyMaterial = new THREE.MeshStandardMaterial({ color: "#242424", roughness: 0.72, metalness: 0.28 });
+    const bodyMaterial = new THREE.MeshStandardMaterial({ color: "#003049", roughness: 0.38, metalness: 0.45 });
     phone.add(new THREE.Mesh(rounded(1.68, 3.28, 0.24, 0.14), bodyMaterial));
-    const buttonMaterial = new THREE.MeshStandardMaterial({ color: "#575757", roughness: 0.6, metalness: 0.5 });
+    const buttonMaterial = new THREE.MeshStandardMaterial({ color: "#F77F00", roughness: 0.4, metalness: 0.45 });
     for (const [x, y, height] of [[-0.85, 0.55, 0.32], [-0.85, 0.1, 0.32], [0.85, 0.25, 0.5]]) {
       const button = new THREE.Mesh(new THREE.BoxGeometry(0.035, height, 0.07), buttonMaterial); button.position.set(x, y, 0.07); phone.add(button);
     }
-    const screen = htmlObject(`<div class="uc-screen"><div class="uc-status"><span>9:41</span><span class="uc-island"></span><span>•••</span></div><div class="uc-contact"><span class="uc-avatar"></span><span data-sender>PINGSTACK</span><small>Text message</small></div><div class="uc-conversation"><span class="uc-time">Now</span><div class="uc-message" data-message></div><div class="uc-code" data-code></div><span class="uc-delivered">Message example</span></div><div class="uc-input">Text message<span>↑</span></div></div>`, 280, 540, 0.0053);
+    const screen = htmlObject(`<div class="uc-screen"><div class="uc-status"><span>9:41</span><span class="uc-island"></span><span>•••</span></div><div class="uc-contact"><span class="uc-avatar"></span><span data-sender>SENDLYTE</span><small>Text message</small></div><div class="uc-conversation"><span class="uc-time">Now</span><div class="uc-message" data-message></div><div class="uc-code" data-code></div><span class="uc-delivered">Message example</span></div><div class="uc-input">Text message<span>↑</span></div></div>`, 280, 540, 0.0053);
     screen.position.set(0, 0, 0.173); phone.add(screen);
 
     const paperMaterial = new THREE.MeshStandardMaterial({ color: "#faf9f6", roughness: 1 });

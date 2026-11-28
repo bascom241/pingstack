@@ -36,9 +36,9 @@ export default function ClosingMessageCanvas({ reduced, onStatus }: Props) {
     const rim = new THREE.DirectionalLight(0x97bfff, 1.8);
     rim.position.set(4, 1, -2); scene.add(rim);
     const assembly = new THREE.Group(); scene.add(assembly);
-    const blue = new THREE.MeshStandardMaterial({ color: "#004aad", roughness: 0.32, metalness: 0.12 });
+    const blue = new THREE.MeshStandardMaterial({ color: "#003049", roughness: 0.32, metalness: 0.12 });
     const neutral = new THREE.MeshStandardMaterial({ color: "#eeeeef", roughness: 0.45, metalness: 0.08 });
-    const ink = new THREE.MeshBasicMaterial({ color: "#004aad" });
+    const ink = new THREE.MeshBasicMaterial({ color: "#003049" });
     const routeMaterial = new THREE.MeshBasicMaterial({ color: "#8a96a7", transparent: true, opacity: 0.28 });
     const line = (points: number[][], material: THREE.Material, parent: THREE.Group, radius = 0.016) => {
       const curve = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p)), false, "catmullrom", 0.01);
@@ -66,7 +66,7 @@ export default function ClosingMessageCanvas({ reduced, onStatus }: Props) {
     sms.position.set(-1.65,0.32,0.1); sms.rotation.set(0.04,0.32,-0.12); assembly.add(sms);
     const node = new THREE.Mesh(new RoundedBoxGeometry(0.85,0.85,0.5,5,0.15),blue);
     node.position.set(0,-0.15,0.5); node.rotation.set(0.12,-0.18,0); assembly.add(node);
-    const texture = new THREE.TextureLoader().load("/brand/pingstack-logo.jpg", () => {
+    const texture = new THREE.TextureLoader().load("/sendlyt-brand-v2/app-icon.svg", () => {
       if (disposed) { texture.dispose(); return; }
       draw();
     });
