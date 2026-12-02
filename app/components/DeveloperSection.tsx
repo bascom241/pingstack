@@ -2,9 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import dynamic from "next/dynamic";
+
+const EmailScene = dynamic(() => import("./EmailScene"), { ssr: false });
 import { useReducedMotion } from "../lib/use-reduced-motion";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowRight01Icon, Copy01Icon, Tick02Icon, CodeIcon, Message01Icon, Mail01Icon } from "@hugeicons/core-free-icons";
+import { ArrowRight01Icon, Copy01Icon, Tick02Icon, Message01Icon, Mail01Icon } from "@hugeicons/core-free-icons";
 import { siteLinks } from "../lib/site-links";
 
 const examples = {
@@ -72,16 +75,13 @@ export default function DeveloperSection() {
 
   return (
     <section id="developers" aria-labelledby="developers-heading" className="bg-surface px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
-      <div className="mx-auto grid max-w-[1180px] items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-        <div data-reveal>
-          <div className="developer-mark mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-accent/[0.06] text-accent"><HugeiconsIcon icon={CodeIcon} size={30} aria-hidden="true" /></div>
-          <p className="mb-5 text-sm font-semibold uppercase tracking-[0.12em] text-accent">For developers</p>
-          <h2 id="developers-heading" className="text-4xl font-semibold leading-[1.1] tracking-[-0.05em] text-foreground sm:text-5xl">You build the product.<br />We bring the ping.</h2>
-          <p className="mt-6 text-lg leading-relaxed text-muted">Connect your application to the moments your customers need to hear about. Start with an SMS, or bring your email templates into the flow.</p>
-          <ul className="mt-7 space-y-4 text-sm font-medium text-muted">
-            {["HTTP requests that fit your existing stack", "SMS dispatch and template-based email campaigns", "Account access kept on your server"].map((text) => <li key={text} className="flex items-start gap-3"><HugeiconsIcon icon={Tick02Icon} size={20} className="shrink-0 text-accent" aria-hidden="true" />{text}</li>)}
-          </ul>
-          <a href="#api-notes" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-accent">Explore the integration<HugeiconsIcon icon={ArrowRight01Icon} size={18} aria-hidden="true" /></a>
+      <div className="mx-auto max-w-[1180px]">
+        <div data-reveal className="developer-intro mx-auto text-center">
+          <div className="developer-email" aria-hidden="true"><EmailScene /></div>
+          
+          <h2 id="developers-heading">Make every message <span>part of your product.</span></h2>
+
+          <a href="#api-notes" className="developer-intro-link">Explore the integration <HugeiconsIcon icon={ArrowRight01Icon} size={18} aria-hidden="true" /></a>
         </div>
         <div data-reveal data-reveal-delay="100" className="developer-panel min-w-0 overflow-hidden rounded-3xl border border-accent/15 bg-inset">
           <div className="developer-toolbar flex flex-wrap items-center justify-between gap-3 border-b border-accent/10 bg-surface p-4 sm:px-6">
@@ -97,7 +97,7 @@ export default function DeveloperSection() {
           {copyState === "error" && <p className="px-6 pb-3 text-sm text-muted">Select and copy the code manually; clipboard access is unavailable.</p>}
           <p className="developer-note border-t border-accent/10 bg-surface px-6 py-4 text-xs leading-relaxed text-muted">{examples[channel].note}</p>
         </div>
-        <details id="api-notes" className="rounded-2xl border border-line px-6 py-5 lg:col-span-2">
+        <details id="api-notes" className="mt-6 rounded-2xl border border-line px-6 py-5">
           <summary className="cursor-pointer text-sm font-semibold text-accent">Before your first request</summary>
           <div className="mt-4 grid gap-5 text-sm leading-relaxed text-muted sm:grid-cols-3">
             <p><strong className="text-foreground">01. Configure access.</strong><br />Set your API base URL and authorised access token on your server. Never expose credentials in a public frontend.</p>

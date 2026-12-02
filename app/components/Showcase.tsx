@@ -2,8 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Message01Icon, Mail01Icon, Invoice01Icon, ArrowRight01Icon, ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
-import Link from "next/link";
+import { Message01Icon, Mail01Icon, ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
 
 const ProductShowcase = () => {
   const stackRef = useRef<HTMLDivElement>(null);
@@ -56,10 +55,7 @@ const ProductShowcase = () => {
     {
       id: 1,
       category: "SMS Messaging",
-      title: "Every message matters.",
-      heading: "Keep customers in the loop with SMS",
-      description:
-        "Send OTPs, transaction alerts, reminders, and order updates through SMS. Connect messaging to your app with an API and make customer communication part of your everyday workflow.",
+      heading: "Keep customers in the loop",
       icon: Message01Icon,
       iconColor: "var(--showcase-blue)",
       reverse: false,
@@ -67,24 +63,10 @@ const ProductShowcase = () => {
     {
       id: 2,
       category: "Email Sending",
-      title: "More room to connect.",
-      heading: "Send the emails your customers need",
-      description:
-        "From account verification to receipts and service updates, bring email into your product. Use Sendlyte to send the messages that help customers take the next step.",
+      heading: "Send email that keeps things moving",
       icon: Mail01Icon,
       iconColor: "var(--showcase-orange)",
       reverse: true,
-    },
-    {
-      id: 3,
-      category: "Business Tools · Coming Next",
-      title: "Built to grow with you.",
-      heading: "From customer messages to daily operations",
-      description:
-        "Messaging is the starting point. Customer records, invoices, payment tracking, and business insights are planned next, bringing more of your daily work into one place as Sendlyte grows.",
-      icon: Invoice01Icon,
-      iconColor: "var(--showcase-green)",
-      reverse: false,
     },
   ];
 
@@ -156,38 +138,11 @@ const ProductShowcase = () => {
 
                 </div>
 
-                {/* BLUE TITLE */}
-
-                <span className="showcase-title mb-4 text-[22px] sm:text-[24px] font-semibold tracking-[-0.04em] text-accent">
-                  {product.title}
-                </span>
-
                 {/* HEADING */}
 
                 <h2 className="max-w-[510px] text-[32px] font-semibold leading-[1.07] tracking-[-0.055em] text-foreground sm:text-[40px] lg:text-[46px]">
                   {product.heading}
                 </h2>
-
-                {/* DESCRIPTION */}
-
-                <p className="mt-5 max-w-[510px] text-[16px] leading-[1.55] tracking-[-0.02em] text-muted sm:text-[17px]">
-                  {product.description}
-                </p>
-
-                {/* LINK */}
-
-                {product.id === 3 ? (
-                  <p className="mt-6 text-[15px] font-semibold text-accent">Coming next</p>
-                ) : (<Link
-                  href="#developers"
-                  className="group mt-6 inline-flex w-fit items-center gap-2 text-[15px] font-semibold text-accent"
-                >
-                  Explore the API
-
-                  <span className="transition-transform duration-300 group-hover:translate-x-1">
-                    <HugeiconsIcon icon={ArrowRight01Icon} size={18} aria-hidden="true" />
-                  </span>
-                </Link>)}
 
               </div>
 

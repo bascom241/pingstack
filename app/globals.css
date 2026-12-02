@@ -1,5 +1,5 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 @import "tailwindcss";
 :root {
@@ -65,7 +65,7 @@
 
 @layer base {
   body {
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: 'Manrope', sans-serif;
     background: var(--canvas);
     color: var(--foreground);
   }
@@ -75,6 +75,8 @@
   html { scroll-behavior: smooth; }
 }
 #use-cases { scroll-margin-top: 2rem; }
+.usecase-heading-accent { color: #c15f00; }
+:root[data-theme="dark"] .usecase-heading-accent { color: #fcbf49; }
 
 :where(a, button, summary, pre, select, [tabindex]):focus-visible {
   outline: 2px solid var(--accent);
@@ -91,8 +93,34 @@ footer a:hover { color: var(--accent); }
   transform: scale(var(--stack-scale, 1));
   transform-origin: center top;
 }
+.showcase-float {
+  left: 50% !important;
+  top: 50% !important;
+  right: auto !important;
+  animation: showcase-arrow-orbit 16s linear infinite;
+}
+.showcase-float:last-child { animation: showcase-arrow-orbit-inner 12s linear infinite reverse; }
+@keyframes showcase-arrow-orbit {
+  from { transform: translate(-50%, -50%) rotate(0deg) translateX(180px) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg) translateX(180px) rotate(-360deg); }
+}
+@keyframes showcase-arrow-orbit-inner {
+  from { transform: translate(-50%, -50%) rotate(0deg) translateX(145px) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg) translateX(145px) rotate(-360deg); }
+}
+@media (min-width: 1024px) {
+  @keyframes showcase-arrow-orbit {
+    from { transform: translate(-50%, -50%) rotate(0deg) translateX(260px) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg) translateX(260px) rotate(-360deg); }
+  }
+  @keyframes showcase-arrow-orbit-inner {
+    from { transform: translate(-50%, -50%) rotate(0deg) translateX(215px) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg) translateX(215px) rotate(-360deg); }
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .showcase-card { transform: none; }
+  .showcase-float { animation: none; }
 }
 
 #color-theme option { background: var(--surface); color: var(--foreground); }
@@ -117,10 +145,42 @@ footer a:hover { color: var(--accent); }
 }
 :root[data-theme="dark"] #products { background: var(--canvas); }
 :root[data-theme="dark"] .showcase-card {
-  background: #181818;
-  border-color: #303030;
-  border-radius: 12px;
-  box-shadow: 0 18px 50px #00000025;
+  --showcase-glow: #fcbf49;
+  isolation: isolate;
+  background: linear-gradient(125deg, rgba(17, 57, 72, .94), rgba(4, 28, 42, .96) 55%, rgba(9, 42, 55, .94));
+  border-color: rgba(234, 226, 183, .18);
+  border-radius: 24px;
+  box-shadow: 0 24px 80px rgba(0, 12, 22, .42), inset 0 1px rgba(255, 255, 255, .1);
+  backdrop-filter: blur(24px);
+}
+:root[data-theme="dark"] .showcase-card:nth-child(2) { --showcase-glow: #f77f00; }
+:root[data-theme="dark"] .showcase-card:nth-child(3) { --showcase-glow: #f04b45; }
+:root[data-theme="dark"] .showcase-card::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 45% 35% at 75% 0%, color-mix(in srgb, var(--showcase-glow) 19%, transparent), transparent 75%), linear-gradient(115deg, rgba(255,255,255,.045), transparent 40%);
+}
+:root[data-theme="dark"] .showcase-card::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  width: 38%;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--showcase-glow), #fff1c6, var(--showcase-glow), transparent);
+  box-shadow: 0 0 12px 2px var(--showcase-glow), 0 0 34px 7px color-mix(in srgb, var(--showcase-glow) 45%, transparent);
+  animation: showcase-light 8s ease-in-out infinite alternate;
+}
+:root[data-theme="dark"] .showcase-card:nth-child(2)::after { animation-delay: -3s; }
+:root[data-theme="dark"] .showcase-card:nth-child(3)::after { animation-delay: -5s; }
+@keyframes showcase-light {
+  from { transform: translateX(-25%); opacity: .65; }
+  to { transform: translateX(190%); opacity: 1; }
 }
 :root[data-theme="dark"] .showcase-title {
   margin-bottom: 18px;
@@ -131,11 +191,29 @@ footer a:hover { color: var(--accent); }
 }
 :root[data-theme="dark"] .showcase-card h2 { line-height: 1.16; }
 :root[data-theme="dark"] .showcase-card p { line-height: 1.75; }
-:root[data-theme="dark"] .showcase-ring { opacity: 0.3; }
-:root[data-theme="dark"] .showcase-ring:nth-child(2),
-:root[data-theme="dark"] .showcase-ring:nth-child(3),
+:root[data-theme="dark"] .showcase-ring { opacity: .55; border-color: color-mix(in srgb, var(--showcase-glow) 35%, transparent) !important; }
+:root[data-theme="dark"] .showcase-ring:nth-child(2) { opacity: .3; }
+:root[data-theme="dark"] .showcase-ring:nth-child(3) { opacity: .2; }
 :root[data-theme="dark"] .showcase-float { display: none; }
-:root[data-theme="dark"] .showcase-icon-disc { background: transparent; border: 0; }
+:root[data-theme="dark"] .showcase-icon-disc {
+  color: var(--showcase-glow) !important;
+  background: radial-gradient(circle at 35% 25%, rgba(255,255,255,.1), rgba(255,255,255,.015) 65%);
+  border: 1px solid color-mix(in srgb, var(--showcase-glow) 30%, transparent);
+  box-shadow: inset 0 1px 20px rgba(255,255,255,.05), 0 0 70px color-mix(in srgb, var(--showcase-glow) 13%, transparent);
+}
+:root[data-theme="dark"] .showcase-icon-disc svg {
+  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--showcase-glow) 45%, transparent));
+  animation: showcase-icon-orbit 12s linear infinite;
+}
+@keyframes showcase-icon-orbit {
+  from { transform: rotate(0deg) translateX(24px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(24px) rotate(-360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="dark"] .showcase-card::after { animation: none; transform: translateX(80%); }
+  :root[data-theme="dark"] .showcase-ring,
+  :root[data-theme="dark"] .showcase-icon-disc svg { animation: none; }
+}
 
 :root[data-theme="dark"] #developers { background: var(--canvas); }
 :root[data-theme="dark"] .developer-mark { background: transparent; justify-content: flex-start; height: auto; color: var(--muted); }
@@ -183,3 +261,18 @@ footer a:hover { color: var(--accent); }
 :root .site-header .header-primary { background: var(--accent); color: var(--canvas); padding: 14px 22px; }
 :root .site-header .header-primary:hover { filter: brightness(.92); }
 :root .site-header .header-secondary { border-color: transparent; }
+
+/* A centered integration story, using the Sendlyt navy and orange palette. */
+#developers { padding-top: 7rem; padding-bottom: 7rem; }
+.developer-intro { max-width: 900px; margin-bottom: 4rem; }
+.developer-email { width: 240px; height: 200px; margin: 0 auto 1rem; display: grid; place-items: center; background: radial-gradient(ellipse, rgba(247,127,0,.13), transparent 70%); }
+.developer-email-canvas { width: 240px; height: 200px; }
+.developer-eyebrow { color: #d96f00; font-size: .7rem; font-weight: 800; letter-spacing: .18em; }
+.developer-intro h2 { margin-top: 1rem; color: color-mix(in srgb, var(--foreground) 75%, transparent); font-size: clamp(2.8rem, 6.4vw, 5.8rem); font-weight: 600; line-height: 1.08; letter-spacing: -.065em; }
+.developer-intro h2 span { color: #e97800; }
+.developer-description { max-width: 710px; margin: 1.5rem auto 0; color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.2rem); line-height: 1.7; }
+.developer-intro-link { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.5rem; color: var(--foreground); font-size: .875rem; font-weight: 700; }
+.developer-panel { box-shadow: 0 24px 70px rgba(0,48,73,.07); }
+:root[data-theme="dark"] .developer-intro h2 span { color: #fcbf49; }
+:root[data-theme="dark"] .developer-eyebrow { color: #fcbf49; }
+@media (max-width: 640px) { #developers { padding-top: 4.5rem; padding-bottom: 4.5rem; } .developer-intro { margin-bottom: 2.5rem; } .developer-email { margin-bottom: .25rem; } }

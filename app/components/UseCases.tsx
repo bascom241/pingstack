@@ -35,9 +35,7 @@ export default function UseCases() {
     <section id="use-cases" aria-labelledby="use-cases-heading" className="usecase-section bg-canvas-muted px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
       <div className="mx-auto max-w-[1180px]">
         <div data-reveal className="usecase-intro">
-          <p className="mb-5 text-sm font-semibold uppercase tracking-[0.12em] text-muted">The customer side of a ping</p>
-          <h2 id="use-cases-heading" className="text-4xl font-semibold leading-[1.12] tracking-[-0.035em] text-foreground sm:text-5xl">Verify. Update.<br />Remind. Welcome.</h2>
-          <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted">Four everyday conversations. See what your next message can do.</p>
+          <h2 id="use-cases-heading" className="text-4xl font-extrabold leading-[1.1] tracking-[-0.045em] text-foreground sm:text-5xl">Messages that <span className="usecase-heading-accent">move things forward.</span></h2>
         </div>
         <div className="usecase-layout">
           <div className="usecase-stage-column">
