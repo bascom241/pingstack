@@ -1,222 +1,33 @@
-"use client";
-
-import { useEffect, useRef } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Message01Icon, Mail01Icon, ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
+import { Message01Icon, Mail01Icon, UserGroupIcon, CodeIcon, ChartLineData01Icon, Wallet01Icon } from "@hugeicons/core-free-icons";
 
-const ProductShowcase = () => {
-  const stackRef = useRef<HTMLDivElement>(null);
+const features = [
+  { title: "SMS messaging", description: "Keep customers in the loop with messages for the moments that matter.", icon: Message01Icon, color: "#668de8" },
+  { title: "Email campaigns", description: "Create email campaigns that keep your audience connected.", icon: Mail01Icon, color: "#52b98b" },
+  { title: "Automations", description: "Automate your SMS and email messages from one workspace.", icon: ChartLineData01Icon, color: "#ed914c" },
+  { title: "Contacts and lists", description: "Keep your audience organized and ready for your next message.", icon: UserGroupIcon, color: "#a185e6" },
+  { title: "Developer access", description: "Connect your app to Sendlyt and make messaging part of your product.", icon: CodeIcon, color: "#ed7777" },
+  { title: "Message activity", description: "See your messaging activity together in your workspace.", icon: ChartLineData01Icon, color: "#4cb6c9" },
+  { title: "Email configuration", description: "Manage your email setup alongside the rest of your messaging.", icon: Mail01Icon, color: "#668de8" },
+  { title: "One wallet", description: "Keep your messaging credits together in one place.", icon: Wallet01Icon, color: "#52b98b" },
+];
 
-  useEffect(() => {
-    const stack = stackRef.current;
-    if (!stack) return;
-    const cards = Array.from(stack.querySelectorAll<HTMLElement>("[data-showcase-card]"));
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0;
-
-    const paint = () => {
-      frame = 0;
-      cards.forEach((card, index) => {
-        const next = cards[index + 1];
-        const top = Number(card.dataset.pinTop || 0);
-        const travel = Math.min(card.offsetHeight, window.innerHeight - top);
-        const progress = next ? Math.max(0, Math.min(1, 1 - (next.getBoundingClientRect().top - top) / travel)) : 0;
-        card.style.setProperty("--stack-scale", String(motion.matches ? 1 : 1 - progress * 0.035));
-      });
-    };
-    const requestPaint = () => {
-      if (!frame) frame = window.requestAnimationFrame(paint);
-    };
-    const measure = () => {
-      cards.forEach((card) => {
-        // Tall cards scroll fully into view before pinning at their bottom edge.
-        const top = Math.min(24, window.innerHeight - card.offsetHeight - 24);
-        card.dataset.pinTop = String(top);
-        card.style.setProperty("--stack-top", `${top}px`);
-      });
-      requestPaint();
-    };
-    measure();
-    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
-    cards.forEach((card) => observer?.observe(card));
-    window.addEventListener("resize", measure);
-    window.addEventListener("scroll", requestPaint, { passive: true });
-    motion.addEventListener("change", requestPaint);
-    return () => {
-      observer?.disconnect();
-      window.cancelAnimationFrame(frame);
-      window.removeEventListener("resize", measure);
-      window.removeEventListener("scroll", requestPaint);
-      motion.removeEventListener("change", requestPaint);
-    };
-  }, []);
-
-  const products = [
-    {
-      id: 1,
-      category: "SMS Messaging",
-      heading: "Keep customers in the loop",
-      icon: Message01Icon,
-      iconColor: "var(--showcase-blue)",
-      reverse: false,
-    },
-    {
-      id: 2,
-      category: "Email Sending",
-      heading: "Send email that keeps things moving",
-      icon: Mail01Icon,
-      iconColor: "var(--showcase-orange)",
-      reverse: true,
-    },
-  ];
-
+export default function ProductShowcase() {
   return (
-    <section id="products" className="relative bg-canvas-muted px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-      <div ref={stackRef} className="showcase-stack mx-auto flex max-w-[1180px] flex-col gap-[clamp(5rem,18vh,11rem)] pb-8">
-
-        {products.map((product, index) => (
-          <div
-            key={product.id}
-            data-showcase-card
-            className={`
-              showcase-card
-              min-h-0
-              overflow-hidden
-              rounded-[24px]
-              border
-              border-line
-              bg-surface
-              shadow-[0_12px_50px_rgba(0,0,0,0.10)]
-            `}
-            style={{
-              zIndex: index + 1,
-            }}
-          >
-            <div
-              className={`
-                grid
-                lg:min-h-[560px]
-                grid-cols-1
-                lg:grid-cols-2
-                ${product.reverse ? "lg:[&>*:first-child]:order-2" : ""}
-              `}
-            >
-
-              {/* =========================
-                  TEXT
-              ========================== */}
-
-              <div
-                className={`
-                  relative
-                  z-20
-                  flex
-                  flex-col
-                  justify-center
-                  px-6
-                  pt-8
-                  pb-6
-                  sm:px-10
-                  sm:py-10
-                  lg:px-12
-                  lg:py-12
-                  ${product.reverse ? "lg:order-2" : "lg:order-1"}
-                `}
-              >
-
-                {/* CATEGORY */}
-
-                <div className="mb-5 flex items-center gap-3">
-
-                  <div className="flex h-5 w-5 items-center justify-center">
-                    <HugeiconsIcon icon={product.icon} size={20} color={product.iconColor} aria-hidden="true" />
-                  </div>
-
-                  <span className="text-[14px] font-medium text-foreground">
-                    {product.category}
-                  </span>
-
-                </div>
-
-                {/* HEADING */}
-
-                <h2 className="max-w-[510px] text-[32px] font-semibold leading-[1.07] tracking-[-0.055em] text-foreground sm:text-[40px] lg:text-[46px]">
-                  {product.heading}
-                </h2>
-
-              </div>
-
-              {/* =========================
-                  IMAGE
-              ========================== */}
-
-              <div
-                className={`
-                  relative
-                  min-h-[240px] sm:min-h-[300px]
-                  overflow-hidden
-                  lg:min-h-[560px]
-                  ${product.reverse ? "lg:order-1" : "lg:order-2"}
-                `}
-              >
-
-                {/* DECORATIVE RINGS */}
-
-                <div
-                  className="showcase-ring pointer-events-none absolute left-1/2 top-1/2 h-[360px] w-[360px] lg:h-[520px] lg:w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full border"
-                  style={{
-                    borderColor: `color-mix(in srgb, ${product.iconColor} 20%, transparent)`,
-                  }}
-                />
-
-                <div
-                  className="showcase-ring pointer-events-none absolute left-1/2 top-1/2 h-[290px] w-[290px] lg:h-[430px] lg:w-[430px] -translate-x-1/2 -translate-y-1/2 rounded-full border"
-                  style={{
-                    borderColor: `color-mix(in srgb, ${product.iconColor} 20%, transparent)`,
-                  }}
-                />
-
-                <div
-                  className="showcase-ring pointer-events-none absolute left-1/2 top-1/2 h-[230px] w-[230px] lg:h-[340px] lg:w-[340px] -translate-x-1/2 -translate-y-1/2 rounded-full border"
-                  style={{
-                    borderColor: `color-mix(in srgb, ${product.iconColor} 20%, transparent)`,
-                  }}
-                />
-
-                {/* Large product icon inside the existing decorative rings */}
-                <div aria-hidden="true" style={{ color: product.iconColor, borderColor: `color-mix(in srgb, ${product.iconColor} 15%, transparent)` }} className="showcase-icon-disc absolute left-1/2 top-1/2 flex h-[180px] w-[180px] lg:h-[260px] lg:w-[260px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border bg-surface sm:h-[220px] sm:w-[220px] lg:h-[280px] lg:w-[280px]">
-                  <HugeiconsIcon
-                    icon={product.icon}
-                    size={180}
-                    strokeWidth={1.2}
-                    className="h-28 w-28 sm:h-36 sm:w-36 lg:h-[170px] lg:w-[170px]"
-                  />
-                </div>
-
-                {/* FLOATING ICON */}
-
-                <div
-                  className="showcase-float absolute left-[10%] top-[68%] flex h-10 w-10 items-center justify-center rounded-full shadow-lg"
-                  style={{
-                    backgroundColor: product.iconColor,
-                  }}
-                >
-                  <HugeiconsIcon icon={ArrowUpRight01Icon} size={20} color="white" aria-hidden="true" />
-                </div>
-
-                <div className="showcase-float absolute right-[10%] top-[38%] flex h-10 w-10 items-center justify-center rounded-full bg-surface shadow-md">
-                  <HugeiconsIcon icon={ArrowUpRight01Icon} size={20} color={product.iconColor} aria-hidden="true" />
-                </div>
-
-              </div>
-
-            </div>
-          </div>
+    <section id="products" className="bg-canvas-muted px-5 py-24 max-[520px]:px-4 max-[520px]:py-14" aria-labelledby="products-heading">
+      <div className="section-heading-intro">
+        <h2 id="products-heading">Everything you need to stay connected.</h2>
+        <p>SMS, email, and the tools to bring your messages together.</p>
+      </div>
+      <div className="mx-auto grid max-w-[1180px] grid-cols-4 [--grid-line:color-mix(in_srgb,var(--foreground)_48%,var(--canvas-muted))] [background-image:repeating-linear-gradient(to_right,var(--grid-line)_0_7px,transparent_7px_15px),repeating-linear-gradient(to_bottom,var(--grid-line)_0_7px,transparent_7px_15px)] [background-size:100%_2px,2px_100%] bg-left-top bg-no-repeat max-[900px]:grid-cols-2 max-[520px]:grid-cols-1">
+        {features.map((feature) => (
+          <article className="min-h-[270px] px-9 py-12 [background-image:repeating-linear-gradient(to_right,var(--grid-line)_0_7px,transparent_7px_15px),repeating-linear-gradient(to_bottom,var(--grid-line)_0_7px,transparent_7px_15px)] [background-size:100%_2px,2px_100%] [background-position:bottom_left,top_right] bg-no-repeat transition-colors duration-200 motion-reduce:transition-none [@media(hover:hover)]:hover:bg-[color-mix(in_srgb,var(--foreground)_6%,transparent)] max-[520px]:min-h-0 max-[520px]:px-7 max-[520px]:py-10" key={feature.title}>
+            <HugeiconsIcon icon={feature.icon} size={30} strokeWidth={1.5} color={feature.color} aria-hidden="true" />
+            <h3 className="mt-8 mb-4 text-[1.2rem] font-bold leading-[1.3] tracking-[-0.025em] text-foreground max-[520px]:mt-5">{feature.title}</h3>
+            <p className="max-w-[25ch] text-base leading-[1.65] text-muted">{feature.description}</p>
+          </article>
         ))}
-
       </div>
     </section>
   );
-};
-
-export default ProductShowcase;
+}

@@ -4,6 +4,7 @@ import "./usecase-scene.css";
 import "./workspace.css";
 import "./closing.css";
 import "./mobile.css";
+import "./section-headings.css";
 import Navbar from "./components/Navbar";
 import { themeInitializationScript } from "./lib/theme-script";
 

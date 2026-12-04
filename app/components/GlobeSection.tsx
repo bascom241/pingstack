@@ -19,8 +19,8 @@ export default function GlobeSection() {
 
   return (
     <section id="connections" aria-labelledby="connections-heading" className="bg-canvas-muted px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
-      <div className="mx-auto grid max-w-[1180px] items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-        <div data-reveal>
+      <div className="connections-layout mx-auto grid max-w-[1180px] items-center gap-10">
+        <div data-reveal className="connections-intro">
 
           <h2 id="connections-heading" className="text-4xl font-extrabold leading-[1.1] tracking-[-0.05em] text-foreground sm:text-5xl lg:text-[56px]">Every connection<br /><span className="usecase-heading-accent">starts with a ping.</span></h2>
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">Reach customers with SMS and email, right when it matters.</p>

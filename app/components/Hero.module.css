@@ -10,3 +10,4 @@
 .robot { display: block; width: min(100%, 540px); height: auto; object-fit: contain; }
 :global(:root[data-theme="dark"]) .copy h1 em { color: #FCBF49; }
 @media (max-width: 700px) { .inner { min-height: 0; grid-template-columns: 1fr; gap: 12px; padding: 55px 22px 30px; }.copy h1 { font-size: clamp(46px, 10vw, 65px); }.description { font-size: 16px; }.robot { width: min(100%, 390px); } }
+

@@ -1,19 +1,32 @@
-"use client";
+﻿"use client";
 
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ComputerIcon, Sun03Icon, Moon02Icon, ArrowDown01Icon } from "@hugeicons/core-free-icons";
+import { ComputerIcon, Sun03Icon, Moon02Icon } from "@hugeicons/core-free-icons";
 import { useTheme, type ThemePreference } from "../lib/theme";
+
+const options = [
+  { value: "light", label: "Light mode", icon: Sun03Icon },
+  { value: "dark", label: "Dark mode", icon: Moon02Icon },
+  { value: "system", label: "Use system theme", icon: ComputerIcon },
+] as const;
 
 export default function ThemeSwitcher() {
   const { preference, setPreference } = useTheme();
   return (
-    <div className="theme-switcher relative flex shrink-0 items-center rounded-lg border border-line bg-surface text-accent">
-      <HugeiconsIcon icon={preference === "system" ? ComputerIcon : preference === "dark" ? Moon02Icon : Sun03Icon} size={17} aria-hidden="true" className="pointer-events-none absolute left-2.5" />
-      <label htmlFor="color-theme" className="sr-only">Color theme</label>
-      <select id="color-theme" value={preference} onChange={(event) => setPreference(event.target.value as ThemePreference)} className="min-h-10 w-[106px] cursor-pointer appearance-none rounded-lg bg-transparent py-2 pr-7 pl-8 text-xs font-semibold text-foreground">
-        <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
-      </select>
-      <HugeiconsIcon icon={ArrowDown01Icon} size={13} aria-hidden="true" className="pointer-events-none absolute right-2" />
+    <div role="group" aria-label="Color theme" className="flex shrink-0 items-center gap-0.5 rounded-full border border-line bg-inset p-1 shadow-[inset_0_1px_3px_rgba(0,0,0,0.06)]">
+      {options.map(({ value, label, icon }) => (
+        <button
+          key={value}
+          type="button"
+          aria-label={label}
+          aria-pressed={preference === value}
+          title={label}
+          onClick={() => setPreference(value as ThemePreference)}
+          className={`flex h-8 w-8 items-center justify-center rounded-full transition-all duration-200 motion-reduce:transition-none ${preference === value ? "bg-surface text-[#c15f00] shadow-[0_1px_5px_rgba(0,0,0,0.16)]" : "text-muted hover:bg-surface/60 hover:text-foreground"}`}
+        >
+          <HugeiconsIcon icon={icon} size={17} aria-hidden="true" />
+        </button>
+      ))}
     </div>
   );
 }

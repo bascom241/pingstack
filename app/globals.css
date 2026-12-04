@@ -276,3 +276,10 @@ footer a:hover { color: var(--accent); }
 :root[data-theme="dark"] .developer-intro h2 span { color: #fcbf49; }
 :root[data-theme="dark"] .developer-eyebrow { color: #fcbf49; }
 @media (max-width: 640px) { #developers { padding-top: 4.5rem; padding-bottom: 4.5rem; } .developer-intro { margin-bottom: 2.5rem; } .developer-email { margin-bottom: .25rem; } }
+
+/* Use the plane as the browser cursor itself, with its nose as the click point. */
+@media (hover: hover) and (pointer: fine) {
+  html, body, body *, body *::before, body *::after {
+    cursor: url('/plane-cursor.svg') 20 1, auto !important;
+  }
+}

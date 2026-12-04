@@ -1,0 +1,26 @@
+﻿.section { padding: 6rem 1.5rem; background: #fff; color: #172b35; }
+.inner { max-width: 1320px; margin: 0 auto; }
+.intro { max-width: 800px; margin: 0 auto 4rem; text-align: center; }
+.eyebrow { margin-bottom: 1.2rem; color: #a34f00; font-size: .85rem; font-weight: 700; letter-spacing: .12em; }
+.section .intro h2 { color: #172b35 !important; }
+.intro > p:last-child { margin: 1.4rem auto 0; color: #66757d; font-size: 1.1rem; line-height: 1.7; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid #e1e5e5; background: #fff; }
+.card { display: flex; min-width: 0; flex-direction: column; padding: clamp(1.8rem, 3vw, 3rem); }
+.card + .card { border-left: 1px solid #e1e5e5; }
+.card h3 { color: #172b35; font-size: 1.6rem; font-weight: 600; letter-spacing: -.04em; }
+.description { min-height: 3rem; margin-top: .5rem; color: #66757d; font-size: 1rem; line-height: 1.5; }
+.price { margin-top: 2rem; padding-bottom: 2rem; border-bottom: 1px solid #e1e5e5; }
+.price strong { color: #172b35; font-size: clamp(2.3rem, 3.6vw, 3.25rem); font-weight: 500; letter-spacing: -.06em; line-height: 1.15; }
+.price span { color: #66757d; font-size: 1rem; }
+.price p { margin-top: .75rem; color: #66757d; font-size: .9rem; line-height: 1.5; }
+.card ul { display: grid; gap: 1.15rem; margin: 2rem 0 3rem; padding: 0; list-style: none; }
+.card li { display: flex; align-items: flex-start; gap: .8rem; color: #586b74; font-size: 1rem; line-height: 1.5; }
+.card li svg { flex: none; margin-top: .15rem; color: #b65c08; }
+.button { display: flex; min-height: 56px; align-items: center; justify-content: center; margin-top: auto; border: 1px solid #d9dfe0; border-radius: 10px; background: #f4f6f5; color: #172b35; font-size: .95rem; font-weight: 700; text-align: center; transition: background-color .2s; }
+.button:hover { background: #e9edec; }
+.featured { border-color: #f77f00; background: #f77f00; color: #172b35; }
+.featured:hover { background: #fcbf49; }
+.note { margin: 1.5rem auto 0; max-width: 75ch; color: #66757d; font-size: .9rem; line-height: 1.6; text-align: center; }
+@media (max-width: 900px) { .cards { grid-template-columns: 1fr; } .card + .card { border-left: 0; border-top: 1px solid #e1e5e5; } .description { min-height: 0; } }
+@media (max-width: 640px) { .section { padding: 4.5rem 1rem; } .intro { margin-bottom: 2.5rem; } }
+@media (prefers-reduced-motion: reduce) { .button { transition: none; } }

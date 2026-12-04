@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { CSS3DObject, CSS3DRenderer } from "three/addons/renderers/CSS3DRenderer.js";
 import { useCaseStories } from "../lib/use-case-data";
 
@@ -49,14 +50,37 @@ export default function UseCaseScene({ active, reducedMotion, onStatus }: Props)
     }
 
     const phone = new THREE.Group(); scene.add(phone);
+    let modelDisposed = false;
+    const fallbackBody = new THREE.Group(); phone.add(fallbackBody);
     const bodyMaterial = new THREE.MeshStandardMaterial({ color: "#003049", roughness: 0.38, metalness: 0.45 });
-    phone.add(new THREE.Mesh(rounded(1.68, 3.28, 0.24, 0.14), bodyMaterial));
+    fallbackBody.add(new THREE.Mesh(rounded(1.68, 3.28, 0.24, 0.14), bodyMaterial));
     const buttonMaterial = new THREE.MeshStandardMaterial({ color: "#F77F00", roughness: 0.4, metalness: 0.45 });
     for (const [x, y, height] of [[-0.85, 0.55, 0.32], [-0.85, 0.1, 0.32], [0.85, 0.25, 0.5]]) {
-      const button = new THREE.Mesh(new THREE.BoxGeometry(0.035, height, 0.07), buttonMaterial); button.position.set(x, y, 0.07); phone.add(button);
+      const button = new THREE.Mesh(new THREE.BoxGeometry(0.035, height, 0.07), buttonMaterial); button.position.set(x, y, 0.07); fallbackBody.add(button);
     }
     const screen = htmlObject(`<div class="uc-screen"><div class="uc-status"><span>9:41</span><span class="uc-island"></span><span>•••</span></div><div class="uc-contact"><span class="uc-avatar"></span><span data-sender>SENDLYTE</span><small>Text message</small></div><div class="uc-conversation"><span class="uc-time">Now</span><div class="uc-message" data-message></div><div class="uc-code" data-code></div><span class="uc-delivered">Message example</span></div><div class="uc-input">Text message<span>↑</span></div></div>`, 280, 540, 0.0053);
     screen.position.set(0, 0, 0.173); phone.add(screen);
+
+    // CC0 smartphone by 3DAssets.dev; orient the model upright behind the message screen.
+    new GLTFLoader().load("/phone-3d.glb", (gltf) => {
+      if (modelDisposed) {
+        gltf.scene.traverse((object) => {
+          if (object instanceof THREE.Mesh) {
+            object.geometry.dispose();
+            (Array.isArray(object.material) ? object.material : [object.material]).forEach((material) => material.dispose());
+          }
+        });
+        return;
+      }
+      const model = gltf.scene;
+      model.quaternion.setFromAxisAngle(new THREE.Vector3(1, 1, 1).normalize(), 2 * Math.PI / 3);
+      model.scale.setScalar(21.5);
+      model.position.z = -0.19;
+      phone.add(model);
+      fallbackBody.visible = false;
+      screen.position.z = 0.34;
+      draw();
+    }, undefined, () => { /* Keep the fallback phone if loading fails. */ });
 
     const paperMaterial = new THREE.MeshStandardMaterial({ color: "#faf9f6", roughness: 1 });
     const receipt = new THREE.Group(); scene.add(receipt);
@@ -128,7 +152,7 @@ export default function UseCaseScene({ active, reducedMotion, onStatus }: Props)
     onStatus("ready");
 
     return () => {
-      disposed = true; cancelAnimationFrame(frame); observer.disconnect(); resizer.disconnect();
+      modelDisposed = true; disposed = true; cancelAnimationFrame(frame); observer.disconnect(); resizer.disconnect();
       document.removeEventListener("visibilitychange", resume); renderer.domElement.removeEventListener("webglcontextlost", contextLost);
       const geometries = new Set<THREE.BufferGeometry>(), materials = new Set<THREE.Material>();
       scene.traverse((object) => { if (object instanceof THREE.Mesh) { geometries.add(object.geometry); (Array.isArray(object.material) ? object.material : [object.material]).forEach((m) => materials.add(m)); } });

@@ -6,16 +6,13 @@
 .usecase-renderer, .usecase-static { position: absolute; inset: 0; }
 .usecase-renderer > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .usecase-html-layer { position: absolute; inset: 0; pointer-events: none; }
-.usecase-scene-caption { position: absolute; bottom: 8px; left: 0; right: 0; display: flex; justify-content: space-between; font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: 0.04em; pointer-events: none; }
 .usecase-mobile-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; margin-top: 20px; border-top: 1px solid var(--line); }
 .usecase-mobile-nav button { display: flex; align-items: center; gap: 9px; min-height: 52px; text-align: left; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--line); }
 .usecase-mobile-nav button span { font-size: 10px; opacity: 0.7; }
 .usecase-mobile-nav button[aria-pressed="true"] { color: var(--foreground); box-shadow: 0 2px 0 #003049; }
 .usecase-story { padding: 36px 0 12px; }
 .usecase-story[data-active="false"] { display: none; }
-.usecase-story-index { display: flex; gap: 16px; align-items: center; margin-bottom: 22px; color: var(--muted); font-size: 13px; }
-.usecase-story-index span { color: var(--accent); font-size: 11px; }
-.usecase-story h3 { max-width: 440px; color: var(--foreground); font-size: clamp(28px, 3vw, 40px); font-weight: 600; line-height: 1.18; letter-spacing: -0.035em; }
+.usecase-story h3 { max-width: 520px; color: #a95625; font-family: "DM Sans", sans-serif; font-size: clamp(40px, 4.5vw, 64px); font-weight: 700; line-height: 1.08; letter-spacing: -0.045em; }
 .usecase-story-description { margin-top: 22px; max-width: 410px; color: var(--muted); font-size: 16px; line-height: 1.8; }
 .usecase-story-detail { margin-top: 28px; color: var(--muted); font-size: 11px; letter-spacing: 0.02em; }
 .usecase-outro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin-top: 52px; padding-top: 32px; border-top: 1px solid var(--line); }
@@ -80,7 +77,6 @@
   .usecase-stage { height: min(640px, calc(100svh - 64px)); min-height: 380px; }
   .usecase-mobile-nav { display: none; }
   .usecase-story, .usecase-story[data-active="false"] { display: flex; flex-direction: column; justify-content: center; min-height: 72svh; padding-block: 70px; }
-  .usecase-story[data-active="false"] .usecase-story-index { opacity: 0.5; }
   .usecase-story-description { font-size: 17px; }
   .usecase-outro { margin-top: 48px; }
 }
@@ -104,3 +100,15 @@ html:not([data-theme]) .usecase-mobile-nav { display: none; }
 .uc-input span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #f77f00; color: #003049; font-size: 18px; }
 .uc-fallback-phone { background: #003049; border-color: #315768; box-shadow: 0 22px 45px #00304924, inset 0 0 0 1px #ffffff38; }
 .uc-fallback-phone .uc-input span { width: 19px; height: 19px; font-size: 14px; }
+
+/* Muted brand tones and a scroll-driven, typewriter-like reveal. */
+.usecase-story h3 {
+  background: linear-gradient(110deg, #a95625, #8b684d);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+:root[data-theme="dark"] .usecase-story h3 {
+  background-image: linear-gradient(110deg, #e3a26d, #c7b39b);
+}
+.usecase-word { display: inline-block; white-space: pre; }

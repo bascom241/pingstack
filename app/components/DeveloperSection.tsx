@@ -2,58 +2,45 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import dynamic from "next/dynamic";
 
-const EmailScene = dynamic(() => import("./EmailScene"), { ssr: false });
 import { useReducedMotion } from "../lib/use-reduced-motion";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowRight01Icon, Copy01Icon, Tick02Icon, Message01Icon, Mail01Icon } from "@hugeicons/core-free-icons";
-import { siteLinks } from "../lib/site-links";
+import { Copy01Icon, Tick02Icon, Message01Icon, Mail01Icon } from "@hugeicons/core-free-icons";
+import ConnectionDiagram from "./ConnectionDiagram";
 
 const examples = {
   SMS: {
     endpoint: "POST /api/v1/sms/dispatch",
-    code: `const response = await fetch(
-  \`\${baseUrl}/api/v1/sms/dispatch\`,
-  {
-    method: "POST",
-    headers: {
-      Authorization: \`Bearer \${accessToken}\`,
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      senderId: "YOURBRAND",
-      recipients: ["2348000000000"],
-      messageBody: "Your order is ready!",
-      transactional: true
-    })
-  }
-);
-
-const result = await response.json();`,
+    code: `await fetch(\`\${baseUrl}/api/v1/sms/dispatch\`, {
+  method: "POST",
+  headers: {
+    Authorization: \`Bearer \${accessToken}\`,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    senderId: "YOURBRAND",
+    recipients: ["2348000000000"],
+    messageBody: "Your order is ready!",
+    transactional: true
+  })
+});`,
     note: "A 202 Accepted response means the request is queued, not that the message has been delivered.",
   },
   Email: {
     endpoint: "POST /api/v1/campaign",
-    code: `const response = await fetch(
-  \`\${baseUrl}/api/v1/campaign\`,
-  {
-    method: "POST",
-    headers: {
-      Authorization: \`Bearer \${accessToken}\`,
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      name: "Customer welcome",
-      templateId: savedTemplateId,
-      subject: "Welcome aboard!",
-      recipientRequests: [{
-        email: "ada@example.com",
-        name: "Ada"
-      }]
-    })
-  }
-);`,
+    code: `await fetch(\`\${baseUrl}/api/v1/campaign\`, {
+  method: "POST",
+  headers: {
+    Authorization: \`Bearer \${accessToken}\`,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    name: "Customer welcome",
+    templateId: savedTemplateId,
+    subject: "Welcome aboard!",
+    recipientRequests: [{ email: "ada@example.com", name: "Ada" }]
+  })
+});`,
     note: "This creates a campaign. After setup, use the campaign processing endpoint to begin sending.",
   },
 };
@@ -77,12 +64,12 @@ export default function DeveloperSection() {
     <section id="developers" aria-labelledby="developers-heading" className="bg-surface px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
       <div className="mx-auto max-w-[1180px]">
         <div data-reveal className="developer-intro mx-auto text-center">
-          <div className="developer-email" aria-hidden="true"><EmailScene /></div>
           
           <h2 id="developers-heading">Make every message <span>part of your product.</span></h2>
 
-          <a href="#api-notes" className="developer-intro-link">Explore the integration <HugeiconsIcon icon={ArrowRight01Icon} size={18} aria-hidden="true" /></a>
         </div>
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <ConnectionDiagram />
         <div data-reveal data-reveal-delay="100" className="developer-panel min-w-0 overflow-hidden rounded-3xl border border-accent/15 bg-inset">
           <div className="developer-toolbar flex flex-wrap items-center justify-between gap-3 border-b border-accent/10 bg-surface p-4 sm:px-6">
             <div role="group" aria-label="Code example channel" className="developer-tabs flex gap-1 rounded-xl bg-inset p-1">
@@ -92,20 +79,11 @@ export default function DeveloperSection() {
           </div>
           <p className="developer-endpoint border-b border-accent/10 px-6 py-4 font-mono text-xs font-medium text-accent">{examples[channel].endpoint}</p>
           <motion.pre key={channel} initial={false} animate={{ opacity: [reduceMotion ? 1 : 0, 1] }} transition={{ duration: reduceMotion ? 0 : 0.25 }} id="api-code" tabIndex={0} aria-label={`${channel} JavaScript request example`} className="overflow-x-auto p-5 text-[12px] leading-7 text-code sm:p-6 sm:text-[13px]"><code>{examples[channel].code}</code></motion.pre>
-          {channel === "SMS" && <div className="developer-response mx-5 mb-5 rounded-xl border border-accent/10 bg-surface p-4 sm:mx-6"><p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-accent">Example response · 202 Accepted</p><pre tabIndex={0} aria-label="Example SMS response" className="overflow-x-auto text-xs leading-6 text-muted"><code>{JSON.stringify({status: "ACCEPTED", message: "Bulk SMS transmission has been queued successfully in the background.", totalRecipients: 1}, null, 2)}</code></pre></div>}
           <p aria-live="polite" className="sr-only">{copyState === "copied" ? "Code copied to clipboard" : copyState === "error" ? "Copy unavailable. Select and copy the code manually." : ""}</p>
           {copyState === "error" && <p className="px-6 pb-3 text-sm text-muted">Select and copy the code manually; clipboard access is unavailable.</p>}
           <p className="developer-note border-t border-accent/10 bg-surface px-6 py-4 text-xs leading-relaxed text-muted">{examples[channel].note}</p>
         </div>
-        <details id="api-notes" className="mt-6 rounded-2xl border border-line px-6 py-5">
-          <summary className="cursor-pointer text-sm font-semibold text-accent">Before your first request</summary>
-          <div className="mt-4 grid gap-5 text-sm leading-relaxed text-muted sm:grid-cols-3">
-            <p><strong className="text-foreground">01. Configure access.</strong><br />Set your API base URL and authorised access token on your server. Never expose credentials in a public frontend.</p>
-            <p><strong className="text-foreground">02. Prepare your sender.</strong><br />Use an approved SMS sender ID. For email, configure your sender and save a template before creating a campaign.</p>
-            <p><strong className="text-foreground">03. Check the outcome.</strong><br />For email, process a created campaign with PUT /api/v1/campaign/&#123;campaignId&#125;/process. Request acceptance and final delivery are separate states.</p>
-          </div>
-          <a href={siteLinks.contact} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent">Ask an integration question<HugeiconsIcon icon={ArrowRight01Icon} size={17} aria-hidden="true" /></a>
-        </details>
+        </div>
       </div>
     </section>
   );

@@ -1,0 +1,16 @@
+.diagram { position: relative; width: 100%; max-width: 580px; min-height: 370px; aspect-ratio: 5 / 4; margin: auto; color: var(--foreground); }
+.lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.track, .pulse { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.track { stroke: color-mix(in srgb, var(--foreground) 25%, var(--surface)); }
+.pulse { stroke: #f77f00; stroke-linecap: round; stroke-dasharray: 32 140; animation: travel 4s linear infinite; }
+.node { position: absolute; display: grid; width: 13%; aspect-ratio: 1; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); transform: translate(-50%, -50%); }
+.node1 { left: 14%; top: 13.75%; } .node2 { left: 50%; top: 13.75%; } .node3 { left: 86%; top: 13.75%; }
+.node4 { left: 14%; top: 86.25%; } .node5 { left: 50%; top: 86.25%; } .node6 { left: 86%; top: 86.25%; }
+.center { position: absolute; top: 50%; left: 50%; display: flex; align-items: center; justify-content: center; gap: .7rem; width: max-content; max-width: 75%; padding: .85rem 1.2rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: 0 5px 18px #0030490a; font-size: clamp(.8rem, 2vw, 1rem); font-weight: 700; transform: translate(-50%, -50%); }
+.mark { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 8px; background: #f77f00; color: #003049; font-weight: 800; }
+@keyframes travel { to { stroke-dashoffset: -172; } }
+@media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+
+.destination { position: absolute; top: 50%; right: -2%; display: flex; align-items: center; gap: .45rem; padding: .7rem .85rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: .85rem; font-weight: 700; transform: translateY(-50%); }
+.center { left: 45%; }
+@media (max-width: 520px) { .diagram { min-height: 300px; } .destination { right: 0; padding: .55rem; font-size: .7rem; } .center { left: 40%; max-width: 60%; padding: .7rem; font-size: .72rem; } }

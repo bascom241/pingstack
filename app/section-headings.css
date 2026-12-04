@@ -1,0 +1,39 @@
+/* Shared editorial treatment for the page's section introductions. */
+.section-heading-intro,
+.usecase-intro,
+.connections-intro,
+.faq-intro {
+  max-width: 820px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+.section-heading-intro { margin-bottom: 4rem; }
+.section-heading-intro p { margin: 1.25rem auto 0; color: var(--muted); font-size: clamp(1rem, 2vw, 1.2rem); line-height: 1.6; }
+
+#main-content section > div h2[id] {
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  color: var(--foreground);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.6rem, 5.5vw, 5rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  text-align: center;
+}
+#main-content section > div h2[id] span { color: inherit; }
+.usecase-intro { max-width: 900px; }
+.connections-intro > p { margin-left: auto; margin-right: auto; }
+.connections-intro > div { justify-content: center; }
+.connections-layout .globe-panel { width: min(100%, 580px); margin: 0 auto; }
+.faq-layout > div:last-child { width: min(100%, 820px); margin: 0 auto; }
+.closing-layout { grid-template-columns: 1fr; }
+.closing-layout > div:first-child { text-align: center; }
+.closing-description { margin-left: auto; margin-right: auto; }
+.closing-action-column { width: min(100%, 600px); margin: 0 auto; }
+@media (max-width: 520px) {
+  .section-heading-intro { margin-bottom: 2.5rem; }
+}
